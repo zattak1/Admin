@@ -1,0 +1,225 @@
+/**
+ * Admin plugin styles — minimal layout chrome only.
+ *
+ * Goals:
+ *   - readable on desktop and mobile without bringing in a UI library
+ *   - no opinions about host theme; uses neutral colors
+ *   - dimmed treatment for "(coming soon)" stub modules so the
+ *     dashboard reads as staged rather than incomplete
+ */
+
+.Admin_layout {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #222;
+}
+
+.Admin_header {
+	padding: 1rem 1.5rem;
+	border-bottom: 1px solid #e3e3e3;
+	background: #fafafa;
+}
+
+.Admin_title {
+	font-size: 1.4rem;
+	margin: 0;
+}
+
+.Admin_body {
+	display: flex;
+	min-height: calc(100vh - 60px);
+}
+
+.Admin_sidebar {
+	width: 220px;
+	border-right: 1px solid #e3e3e3;
+	background: #fcfcfc;
+	padding: 1rem 0;
+}
+
+.Admin_nav {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.Admin_navItem {
+	padding: 0.55rem 1.25rem;
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+}
+
+.Admin_navItem a {
+	color: #1a4ea8;
+	text-decoration: none;
+}
+
+.Admin_navItem a:hover {
+	text-decoration: underline;
+}
+
+.Admin_navItem_active {
+	background: #eef3fb;
+	border-left: 3px solid #1a4ea8;
+	padding-left: calc(1.25rem - 3px);
+}
+
+.Admin_navItem_disabled {
+	color: #999;
+	cursor: default;
+}
+
+.Admin_navItem_disabled .Admin_navItem_label {
+	color: #999;
+}
+
+.Admin_navItem_note {
+	font-size: 0.75rem;
+	color: #b0b0b0;
+}
+
+.Admin_content {
+	flex: 1;
+	padding: 1.5rem;
+}
+
+.Admin_summary {
+	display: flex;
+	gap: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.Admin_summary_item {
+	display: flex;
+	flex-direction: column;
+	padding: 0.75rem 1rem;
+	background: #f5f7fa;
+	border-radius: 6px;
+	min-width: 100px;
+}
+
+.Admin_summary_value {
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+
+.Admin_summary_label {
+	font-size: 0.8rem;
+	color: #666;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.Admin_tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 1rem;
+}
+
+.Admin_tile {
+	display: block;
+	padding: 1rem;
+	border: 1px solid #e3e3e3;
+	border-radius: 8px;
+	background: #fff;
+	color: inherit;
+	text-decoration: none;
+	transition: box-shadow 120ms ease;
+}
+
+.Admin_tile_active:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	border-color: #1a4ea8;
+}
+
+.Admin_tile_disabled {
+	background: #fafafa;
+	color: #999;
+}
+
+.Admin_tile_title {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.35rem;
+}
+
+.Admin_tile_description {
+	display: block;
+	font-size: 0.85rem;
+	color: #666;
+}
+
+.Admin_tile_disabled .Admin_tile_description {
+	color: #aaa;
+}
+
+.Admin_tile_note {
+	display: block;
+	font-size: 0.75rem;
+	color: #b0b0b0;
+	margin-top: 0.5rem;
+}
+
+.Admin_users_filter {
+	margin-bottom: 1rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.Admin_users_table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.Admin_users_table th,
+.Admin_users_table td {
+	text-align: left;
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid #eee;
+	vertical-align: middle;
+}
+
+.Admin_users_table th {
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #666;
+	background: #fafafa;
+}
+
+.Admin_users_icon img {
+	border-radius: 50%;
+	display: block;
+}
+
+.Admin_users_id code {
+	font-size: 0.8rem;
+	color: #555;
+}
+
+.Admin_role_badge {
+	display: inline-block;
+	font-size: 0.75rem;
+	padding: 0.15rem 0.5rem;
+	margin: 0 0.25rem 0.25rem 0;
+	background: #eef3fb;
+	color: #1a4ea8;
+	border-radius: 999px;
+}
+
+.Admin_users_empty {
+	color: #777;
+	font-style: italic;
+}
+
+@media (max-width: 700px) {
+	.Admin_body {
+		flex-direction: column;
+	}
+	.Admin_sidebar {
+		width: auto;
+		border-right: 0;
+		border-bottom: 1px solid #e3e3e3;
+	}
+}

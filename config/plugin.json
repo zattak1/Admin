@@ -1,0 +1,35 @@
+{
+	"Q": {
+		"pluginInfo": {
+			"Admin": {
+				"version": "0.1",
+				"compatible": "0.1",
+				"requires": {
+					"Q": "1.0",
+					"Users": "1.0",
+					"Streams": "1.0"
+				},
+				"connections": ["Admin"]
+			}
+		},
+		"handlersBeforeEvent": {
+			"Q/responseExtras": ["Admin/before/Q_responseExtras"],
+			"Q/objects": ["Admin/before/Q_objects"]
+		},
+		"routes@end": {
+			"admin": { "module": "Admin", "action": "dashboard" },
+			"admin/users": { "module": "Admin", "action": "users" },
+			"admin/users/:userId": { "module": "Admin", "action": "users" }
+		}
+	},
+	"Admin": {
+		"auth": {
+			"adminLabel": "Users/admins",
+			"ownerLabel": "Users/owners",
+			"communityId": null
+		},
+		"ui": {
+			"showInDashboard": true
+		}
+	}
+}
